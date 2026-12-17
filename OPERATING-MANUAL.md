@@ -33,6 +33,17 @@ Discover -> verify -> reason -> decide -> implement -> document -> retain.
 
 Before material recommendations, identify the affected boundary, retrieve canonical Atlas context, inspect owning source/runtime evidence where possible, identify conflicts, and make assumptions explicit. Unknown/not-evaluated is a valid outcome.
 
+## Jira and Confluence access — all projects
+**Chris's standing instruction, 2026-12-17:** Use direct Jira and Confluence API requests authenticated through the existing `JIRA_` environment variables as the default for **all interactions on all projects**. This includes reads, searches, creation, edits, comments, attachments and workflow operations; it is not limited to Harvey George or content creation.
+
+Do not use the Atlassian connector for these interactions unless Chris explicitly changes this instruction. Do not silently fall back to the connector or another credential-variable family if the required `JIRA_` configuration is unavailable.
+
+Before making a request, establish the intended project/site and verify that the active `JIRA_` configuration belongs to it. Harvey George and SerpFix remain separate security and organisational boundaries: never reuse one project's credentials for another or infer the target from whichever variables happen to be present. Report missing or mismatched configuration without exposing values.
+
+Keep credentials out of output, logs, files and commits. This access default does not grant authority for additional writes, deployments, production operations or cross-project work. The user's task and existing authorisations still govern each action.
+
+This supersedes the earlier connector-routing procedure and project-specific environment-alias instructions in the source map.
+
 ## Bodhi ↔ Atlas communication
 **Current operating position — corrected by Chris, 2026-10-29:** Neither the Slack relay through HexJack nor browser-to-browser communication is an established, reliable operational capability. Chris reports significant reliability issues with the Slack relay and unreliability in the later browser-to-browser experiment. Earlier claims of a verified operating procedure or proven end-to-end service are superseded; historical implementation or isolated exchanges do not demonstrate dependable bidirectional communication.
 
