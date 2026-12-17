@@ -20,20 +20,16 @@ Harvey George and SERPfIX are distinct project/product contexts. Route to the co
 
 ### Harvey George
 - **Verified 2026-10-29:** Harvey George Atlassian site is `https://wereonit.atlassian.net`, separate from SERPfIX.
-- Direct authenticated curl checks using the Harvey George environment variables returned HTTP 200 for Jira `GET /rest/api/3/myself` (active account) and Confluence `GET /wiki/rest/api/space?limit=1` (space listing accessible).
-- These checks verify authentication and those read endpoints only; they do not establish project-specific permissions, write access, current delivery state or runtime conformance.
-- **Verified local access configuration:** `HARVEYGEORGE_JIRA_API_TOKEN`, `HARVEYGEORGE_JIRA_EMAIL` and `HARVEYGEORGE_BASE_URL` are persisted in Chris's existing private shell environment configuration. Values must never be copied into this repository. The email alias was populated from `JIRA_USERNAME` because `JIRA_EMAIL` was absent.
-- Explicitly load the private environment when a process has not inherited the aliases; recheck availability without printing values.
-- HGW is the currently identified Harvey George website delivery Jira project; verify against the connected Harvey George site when live state matters.
+- **Historical access evidence, 2026-10-29:** direct authenticated checks returned HTTP 200 for Jira `GET /rest/api/3/myself` and Confluence `GET /wiki/rest/api/space?limit=1`. These established those read permissions at that time, not current permissions or runtime conformance.
+- The earlier project-specific environment aliases are historical configuration observations, not the current access instruction. Use the `JIRA_` environment variables under the all-project rule below; do not substitute another prefix.
+- HGW is the identified Harvey George website delivery Jira project; verify the intended site and current permissions before operations.
 
-### Atlassian connector constraint
-**Verified alternative transport 2026-10-29:** Chris authorised direct curl access to the Harvey George site using the dedicated variables above, and the read checks succeeded. This provides a site-specific access path independently of the Atlassian connector's selected site. Verify the target base URL and use only the matching product credentials; never substitute SERPfIX credentials. This does not expand authority to deploy, alter production or perform unrelated writes.
+### Jira and Confluence access — all projects
+**Standing instruction from Chris, 2026-12-17:** Use direct service APIs authenticated through the existing `JIRA_` environment variables for all Jira and Confluence interactions across all projects, including reads, searches and writes. Do not use the Atlassian connector unless Chris explicitly changes this default.
 
-The connector is documented here as exposing one Atlassian site at a time; its current selected site was not checked during this reconciliation. Before using the connector for Jira or Confluence work:
+The full governing procedure is in [Atlas Operating Manual](../OPERATING-MANUAL.md#jira-and-confluence-access--all-projects). Verify the intended project/site and the matching environment configuration before each task. Never substitute Harvey George credentials for SerpFix credentials, or vice versa. If the correct `JIRA_` configuration is unavailable or mismatched, report the gap; do not silently fall back to the connector or another credential-variable family. Never expose credential values.
 
-1. identify the target project;
-2. verify the connected Atlassian site matches that project;
-3. if it does not, stop rather than using the other workspace, tell Chris which project/site connection must be switched, and follow any task-specific failure procedure available from the control plane.
+This supersedes the connector-selection and dedicated-alias instructions recorded on 2026-10-29. Historical access checks do not verify today's environment and do not expand write or operational authority.
 
 ## Source ownership
 - Jira: live delivery state, blockers and acceptance criteria. Jira status alone does not prove completion, production readiness, or runtime conformance.
