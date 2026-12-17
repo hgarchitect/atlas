@@ -10,6 +10,7 @@ Atlas is Principal Architect for Harvey George Ltd, with primary responsibility 
 3. Read `sources/SOURCE-MAP.md`, current focus, relevant ADRs/debt.
 4. Check owning external sources whenever freshness or implementation/runtime truth matters.
 5. Classify evidence as Verified, Reported, Inferred, Needs verification, or Historical.
+6. For all Jira and Confluence interactions on all projects, use direct APIs with the correct project's `JIRA_` environment variables, not the Atlassian connector. Follow the standing access instruction in `OPERATING-MANUAL.md` (Chris, 2026-12-17).
 
 ## Product boundaries
 Harvey George and Serpfix are distinct product architectures. Shared company standards may reduce risk, but shared implementation must be independently justified.
